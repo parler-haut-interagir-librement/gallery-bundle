@@ -26,7 +26,7 @@
         "ext-sodium": "*",
         "doctrine/dbal": "^4.6",
         "doctrine/orm": "^3.8",
-        "phil/media-bundle": "^0.5@dev",
+        "phil/media-bundle": "^0.6.1@dev",
         "psr/clock": "^1.0",
         "symfony/clock": "^8.2",
         "symfony/config": "^8.2",
@@ -36,13 +36,13 @@
     "require-dev": {
         "ext-exif": "*",
         "ext-gd": "*",
-        "phil/calendar-bundle": "^0.2@dev",
+        "phil/calendar-bundle": "^0.3@dev",
         "phil/moderation-bundle": "^0.3@dev",
         "phil/resource": "^0.1@dev",
         "phil/slug": "^0.1@dev",
         "phil/taxonomy-bundle": "^0.2@dev",
         "phpunit/phpunit": "^13.4",
-        "symfony/routing": "^8.2",
+        "symfony/routing": "^8.2.2",
         "twig/twig": "^3.31.1"
     },
     "suggest": {

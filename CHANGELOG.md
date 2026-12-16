@@ -6,6 +6,18 @@ All notable changes to `phil/gallery-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.1-alpha - 2026-12-16
+
+### Changed
+
+- The requirements accept `phil/media-bundle` 0.6, the minor version its main branch opens, as well as 0.5.
+- The development requirements take `phil/calendar-bundle` 0.3, the minor version published on 2026-12-15, and no
+  earlier one.
+
+### Security
+
+- Requires `phil/media-bundle` 0.6.1-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.1.0-alpha - 2026-12-11
 
 ### Added
