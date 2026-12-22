@@ -1,5 +1,7 @@
 # phil/gallery-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/gallery-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/gallery-bundle)
+
 **Photo galleries on the media library: albums, smart albums, event albums, share links, moderated contributions.**
 
 phil/gallery-bundle is a Symfony bundle.
@@ -15,8 +17,8 @@ editor's approval, or the moderation queue of phil/moderation-bundle, before it 
 alternative text, the photo's or its medium's. The media library already serves every image stripped of its EXIF and
 its position.
 
-The photos of a page are the `images` of the `Gallery` recipe of phil/ux-kit; its Stimulus controller turns from one
-enlarged photo to the next by the arrow keys and by a swipe, and says which photo is shown.
+The photos of a page are the `images` of the `Gallery` recipe of phil/ux-kit-bundle; its Stimulus controller turns from
+one enlarged photo to the next by the arrow keys and by a swipe, and says which photo is shown.
 
 ## Status
 
