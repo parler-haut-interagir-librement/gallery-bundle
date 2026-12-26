@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=aad3a6c892f9fd87892b738db5ebad98af3e7849eac2e49eb011f6abb9c2305c -->
+<!-- phil-dev source-sha256=a5be4de9266720e6a3d0e76916ee67288a0f3686c4c62d866dd851ce0f30847c -->
 # Utilisation
 
 Les services publics du bundle sont `Galleries`, ce que font les éditeurs ; `Contributions`, ce qu'ajoutent les
@@ -122,11 +122,16 @@ passe à la suivante par les flèches — inversées dans une page de droite à 
 travers, s'arrête à chaque bout, et l'annonceur dit `Photo {position} of {total}`. La touche d'échappement et le bouton
 de fermeture ferment toujours la boîte de dialogue, et le focus revient à la vignette de la dernière photo montrée.
 
-## Effacement
+## Export et effacement
 
 ```php
+$maintenance->export($member);
 $maintenance->forgetMember($member);
 ```
 
-Les contributions du membre encore en attente sont retirées, celles montrées ou masquées oublient qui les a ajoutées,
-et ses albums vont au `stand_in`.
+L'export contient les albums du membre et les photos qu'il a ajoutées. Ses contributions encore en attente sont
+retirées, celles montrées ou masquées oublient qui les a ajoutées, et ses albums vont au `stand_in`.
+
+Quand phil/privacy-bundle est installé, `GalleryPrivacy` fait les deux dans les demandes d'accès et d'effacement d'une
+personne, comme module `gallery`, sans rien configurer. L'image elle-même relève de phil/media-bundle : l'export la
+nomme par son identifiant, et retirer une photo laisse son fichier dans la médiathèque.
