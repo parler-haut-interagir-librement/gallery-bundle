@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=ca6f1a9f4c8b9f24927958ad367cc0a985eeb6599c8f2c6a0e4cd093c36dec2a -->
+<!-- phil-dev source-sha256=2c471719b13814db5642430963b99f647c6108387d9ad0ef1634e9f858cb24d8 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,22 @@
 Tous les changements notables de `phil/gallery-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, exécutez la migration que le prochain `doctrine:migrations:diff` écrit,
+qui amène les clés à `utf8mb4_bin` et garde chaque ligne. Voir [Mise à niveau depuis
+0.2](doc/fr/installation.md#mise-à-niveau-depuis-02). Sur PostgreSQL, il n'y a rien à exécuter.
+
+### Sécurité
+
+- Sur MySQL et MariaDB, l'export d'`ann` ne donne plus les albums et les photos d'`Ann`, son effacement ne les supprime
+  plus, et la page de l'événement `con-1` ne montre plus les albums de `Con-1` : ces colonnes ne fixaient aucune
+  collation, si bien qu'elles ignoraient la casse et les accents. `BinaryKeysListener` leur donne `utf8mb4_bin`.
+- Refuse `phil/moderation-bundle` avant la 0.6.0-alpha quand il est installé, où MySQL faisait sortir un membre du bac à
+  sable avec un autre ; les versions antérieures ne sont plus acceptées.
+- Refuse `phil/calendar-bundle` avant la 0.5.0-alpha quand il est installé, où MySQL laissait un membre lire et effacer
+  le calendrier d'un autre ; les versions antérieures ne sont plus acceptées.
 
 ## 0.2.0-alpha - 2026-12-26
 

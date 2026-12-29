@@ -6,6 +6,22 @@ All notable changes to `phil/gallery-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-29
+
+**When upgrading**: on MySQL and MariaDB, run the migration that the next `doctrine:migrations:diff` writes, which
+brings the keys to `utf8mb4_bin` and keeps every row. See [Upgrading from 0.2](doc/installation.md#upgrading-from-02).
+On PostgreSQL, there is nothing to run.
+
+### Security
+
+- On MySQL and MariaDB, the export of `ann` no longer gives the albums and the photos of `Ann`, her erasure no longer
+  deletes them, and the page of the event `con-1` no longer shows the albums of `Con-1`: these columns set no collation,
+  so that they folded case and accents. `BinaryKeysListener` gives them `utf8mb4_bin`.
+- Refuses `phil/moderation-bundle` before 0.6.0-alpha when installed, where MySQL let a member out of the sandbox with
+  another; earlier versions are no longer accepted.
+- Refuses `phil/calendar-bundle` before 0.5.0-alpha when installed, where MySQL let a member read and erase the calendar
+  of another; earlier versions are no longer accepted.
+
 ## 0.2.0-alpha - 2026-12-26
 
 ### Added
